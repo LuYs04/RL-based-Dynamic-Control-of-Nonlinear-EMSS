@@ -3,7 +3,6 @@ import scipy.io as sio
 from scipy.interpolate import RegularGridInterpolator
 import matplotlib.pyplot as plt
 
-# 1. Load precomputed rectangular MEC surrogate tables
 mat = sio.loadmat("mec_rectangular_surrogate.mat", squeeze_me=True)
 delta_grid = mat["delta_grid"]
 current_grid = mat["current_grid"]
@@ -19,9 +18,8 @@ d_min = float(mat["min_air_gap"])
 d_max = float(mat["max_air_gap"])
 g = 9.81
 
-# =========================================================================
 # FIGURE 1: 3D NONLINEAR SURROGATE SURFACES F_mag(delta, i) AND Psi(delta, i)
-# =========================================================================
+
 D_mesh, I_mesh = np.meshgrid(delta_grid * 1e3, current_grid, indexing="ij")
 
 fig1 = plt.figure(figsize=(12, 5))
@@ -42,9 +40,9 @@ ax2.set_zlabel("Flux Linkage Ψ (Wb-turns)")
 ax2.set_title("Coil Flux Linkage Ψ(δ, i)")
 plt.tight_layout()
 
-# =========================================================================
+
 # FIGURE 2: 4-PANEL COUPLED DYNAMIC STABILIZATION RESPONSE (1.1 mm -> 0.6 mm)
-# =========================================================================
+
 interp_F = RegularGridInterpolator((delta_grid, current_grid), Fmag_table, bounds_error=False, fill_value=None)
 interp_Psi = RegularGridInterpolator((delta_grid, current_grid), psi_table, bounds_error=False, fill_value=None)
 interp_I = RegularGridInterpolator((delta_grid, psi_grid), i_from_psi_table, bounds_error=False, fill_value=None)

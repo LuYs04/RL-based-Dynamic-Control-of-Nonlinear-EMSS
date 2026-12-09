@@ -35,10 +35,8 @@ for name, table in arrays_2d.items():
 
   df = pd.DataFrame(table, index=row_idx, columns=col_idx)
 
-  # Պահում ենք CSV/Excel ֆայլ, որ կարողանաս ամբողջությամբ բացել ու նայել
   df.to_csv(f"{folder_name}/{name}_full.csv")
 
-  # Վերցնում ենք ընդամենը 6x6 հատված (հավասարաչափ քայլերով)՝ ցույց տալու համար
   step_r = max(1, table.shape[0] // 5)
   step_c = max(1, table.shape[1] // 5)
   sample = df.iloc[::step_r, ::step_c].round(2)

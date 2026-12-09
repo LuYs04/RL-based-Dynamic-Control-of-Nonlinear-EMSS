@@ -5,15 +5,7 @@ from scipy.interpolate import RegularGridInterpolator
 import pybullet as p
 import pybullet_data
 
-# =========================================================================
-# INTERACTIVE QUASI-STATIC MEC
-# =========================================================================
-# Electrical coil inductance (dPsi/dt) is neglected: current i(t) responds
-# instantaneously to controller commands, and F_mag(delta, i) updates
-# immediately from the precomputed static MEC lookup table.
-# =========================================================================
 
-# 1. Load precomputed rectangular MEC surrogate tables
 mat_data = sio.loadmat("mec_rectangular_surrogate.mat", squeeze_me=True)
 
 delta_grid = mat_data["delta_grid"]          # 1D air-gap grid [m]
@@ -40,7 +32,6 @@ def compute_eq_current(target_gap, mass):
     f_curve = np.array([float(interp_Fmag([[d_c, iv]])[0]) for iv in current_grid])
     return float(np.interp(mass * g, f_curve, current_grid))
 
-# 2. Initialize PyBullet 3D GUI (clean layout with interactive Params panel)
 r1, r2, r3 = 10.45e-3, 25.40e-3, 27.55e-3
 b_ld, b_bs, l_cr = 6.30e-3, 7.30e-3, 29.50e-3
 z_pole_face = 0.050
@@ -96,13 +87,13 @@ load_id = p.createMultiBody(
     basePosition=[0, 0, z_pole_face - delta_init - b_ld / 2.0],
 )
 
-# 3. Add Interactive Sliders in the Right-Hand "Params" Panel
+# Add Interactive Sliders in the Right-Hand "Params" Panel
 slider_target_gap = p.addUserDebugParameter("Target Air Gap (mm)", 0.20, 1.80, 0.60)
 slider_disturbance = p.addUserDebugParameter("Push / Pull Force (N)", -8.0, 8.0, 0.0)
 slider_mass = p.addUserDebugParameter("Load Mass (kg)", 0.20, 1.50, default_mass)
 btn_reset = p.addUserDebugParameter("Reset Drop (Click)", 1, 0, 0)
 
-# 4. Real-Time Quasi-Static Simulation Loop
+# Real-Time Quasi-Static Simulation Loop
 dt = 1.0 / 2000.0  # 0.5 ms physics step
 delta = delta_init
 vel = 0.0          # Downward velocity d(delta)/dt [m/s]

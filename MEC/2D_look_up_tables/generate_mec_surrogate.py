@@ -5,7 +5,6 @@ from scipy.interpolate import interp1d
 
 start_time = time.time()
 
-# 1. Electromagnet geometry (exact dimensions from Lusine.m) [m]
 r1 = 10.45e-3       # Inner core radius
 r2 = 25.40e-3       # Coil outer / outer shell inner radius
 r3 = 27.55e-3       # Outer shell radius
@@ -14,7 +13,6 @@ b_bs = 7.30e-3      # Bottom base plate thickness
 l_cr = 29.50e-3     # Core and shell axial height
 mu_0 = 4.0 * np.pi * 1e-7  # Permeability of free space [H/m]
 
-# 2. Electromechanical parameters and constraints
 coil_turns = 300        # Number of winding turns [-]
 coil_resistance = 2.5   # Coil electrical resistance [Ohm]
 load_mass = 0.5         # Suspended load mass [kg]
@@ -140,7 +138,6 @@ def solve_static_mec_point(delta, Fi_delta):
     return total_mmf, magnetic_force, avg_core_flux
 
 
-# 3. Sweep (delta, current) grid and build rectangular tables
 delta_grid = np.linspace(min_air_gap, max_air_gap, 30)
 current_grid = np.linspace(0.0, max_current, 60)
 Fmag_table = np.zeros((len(delta_grid), len(current_grid)))
@@ -181,7 +178,6 @@ for p_idx in range(len(delta_grid)):
         Psi_row[unique_idx], current_grid[unique_idx], kind="cubic", fill_value="extrapolate"
     )(psi_grid)
 
-# 4. Save to .mat file in the current directory
 sio.savemat("2D_look_up_tables.mat", {
     "delta_grid": delta_grid,
     "current_grid": current_grid,
