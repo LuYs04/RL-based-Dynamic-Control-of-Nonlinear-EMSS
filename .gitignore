@@ -226,3 +226,7 @@ __marimo__/
 rl_env/
 *.asv
 *.m~
+.venv/
+rl_env/
+
+.idea/

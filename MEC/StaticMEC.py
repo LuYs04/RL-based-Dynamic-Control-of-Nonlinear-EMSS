@@ -6,7 +6,7 @@ import pybullet as p
 import pybullet_data
 
 # =========================================================================
-# INTERACTIVE QUASI-STATIC MEC SIMULATION IN PYBULLET (CURRENT-CONTROLLED)
+# INTERACTIVE QUASI-STATIC MEC
 # =========================================================================
 # Electrical coil inductance (dPsi/dt) is neglected: current i(t) responds
 # instantaneously to controller commands, and F_mag(delta, i) updates
